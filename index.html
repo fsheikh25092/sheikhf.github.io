@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faisal Sheikh — Design Portfolio</title>
+<style>
+
+    :root {
+
+      --bg-color: #0d0f12;
+
+      --card-bg: #161920;
+
+      --text-primary: #f3f4f6;
+
+      --text-secondary: #9ca3af;
+
+      --accent: #3b82f6;
+
+      --accent-hover: #2563eb;
+
+      --border: #262b36;
+
+    }
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+    body {
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      background-color: var(--bg-color);
+
+      color: var(--text-primary);
+
+      line-height: 1.6;
+
+      padding: 0 1.5rem;
+
+    }
+
+    .container {
+
+      max-width: 1150px;
+
+      margin: 0 auto;
+
+    }
+
+    /* Header & Nav */
+
+    header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 2rem 0;
+
+      border-bottom: 1px solid var(--border);
+
+    }
+
+    .logo {
+
+      font-size: 1.25rem;
+
+      font-weight: 700;
+
+      letter-spacing: -0.02em;
+
+    }
+
+    .logo span {
+
+      color: var(--accent);
+
+    }
+
+    nav a {
+
+      color: var(--text-secondary);
+
+      text-decoration: none;
+
+      margin-left: 1.5rem;
+
+      font-size: 0.95rem;
+
+      transition: color 0.2s;
+
+    }
+
+    nav a:hover {
+
+      color: var(--text-primary);
+
+    }
+
+    /* Hero Section */
+
+    .hero {
+
+      padding: 4.5rem 0 3rem;
+
+      max-width: 780px;
+
+    }
+
+    .hero h1 {
+
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+
+      line-height: 1.15;
+
+      letter-spacing: -0.03em;
+
+      margin-bottom: 1rem;
+
+    }
+
+    .hero p {
+
+      color: var(--text-secondary);
+
+      font-size: 1.15rem;
+
+      margin-bottom: 2rem;
+
+    }
+
+    /* Filter Buttons */
+
+    .filters {
+
+      display: flex;
+
+      gap: 0.75rem;
+
+      flex-wrap: wrap;
+
+      margin-bottom: 2.5rem;
+
+    }
+
+    .filter-btn {
+
+      background: var(--card-bg);
+
+      color: var(--text-secondary);
+
+      border: 1px solid var(--border);
+
+      padding: 0.5rem 1.1rem;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      font-size: 0.9rem;
+
+      transition: all 0.2s;
+
+    }
+
+    .filter-btn:hover,
+
+    .filter-btn.active {
+
+      background: var(--accent);
+
+      color: #fff;
+
+      border-color: var(--accent);
+
+    }
+
+    /* Portfolio Grid */
+
+    .gallery {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
+      gap: 2rem;
+
+      margin-bottom: 5rem;
+
+    }
+
+    .card {
+
+      background: var(--card-bg);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      overflow: hidden;
+
+      cursor: pointer;
+
+      transition: transform 0.25s ease, border-color 0.25s ease;
+
+    }
+
+    .card:hover {
+
+      transform: translateY(-5px);
+
+      border-color: var(--accent);
+
+    }
+
+    .card.hide {
+
+      display: none;
+
+    }
+
+    .card-img-wrapper {
+
+      width: 100%;
+
+      aspect-ratio: 16 / 10;
+
+      overflow: hidden;
+
+      background: #1f242d;
+
+    }
+
+    .card img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform 0.4s ease;
+
+    }
+
+    .card:hover img {
+
+      transform: scale(1.04);
+
+    }
+
+    .card-content {
+
+      padding: 1.25rem;
+
+    }
+
+    .card-tag {
+
+      font-size: 0.75rem;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.06em;
+
+      color: var(--accent);
+
+      font-weight: 600;
+
+    }
+
+    .card-title {
+
+      font-size: 1.15rem;
+
+      margin: 0.35rem 0 0.5rem;
+
+    }
+
+    .card-desc {
+
+      color: var(--text-secondary);
+
+      font-size: 0.9rem;
+
+    }
+
+    /* Lightbox Modal */
+
+    .modal {
+
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(0, 0, 0, 0.88);
+
+      z-index: 1000;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 2rem;
+
+    }
+
+    .modal.open {
+
+      display: flex;
+
+    }
+
+    .modal-content {
+
+      max-width: 900px;
+
+      width: 100%;
+
+      background: var(--card-bg);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      overflow: hidden;
+
+      position: relative;
+
+    }
+
+    .modal-img {
+
+      width: 100%;
+
+      max-height: 70vh;
+
+      object-fit: contain;
+
+      background: #090a0c;
+
+      display: block;
+
+    }
+
+    .modal-info {
+
+      padding: 1.5rem;
+
+    }
+
+    .modal-close {
+
+      position: absolute;
+
+      top: 1rem;
+
+      right: 1rem;
+
+      background: rgba(0, 0, 0, 0.6);
+
+      color: #fff;
+
+      border: none;
+
+      width: 36px;
+
+      height: 36px;
+
+      border-radius: 50%;
+
+      font-size: 1.25rem;
+
+      cursor: pointer;
+
+    }
+
+    /* Footer */
+
+    footer {
+
+      border-top: 1px solid var(--border);
+
+      padding: 2.5rem 0;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 1rem;
+
+      color: var(--text-secondary);
+
+      font-size: 0.9rem;
+
+    }
+
+    footer a {
+
+      color: var(--text-primary);
+
+      text-decoration: none;
+
+      margin-left: 1.25rem;
+
+    }
+
+    footer a:hover {
+
+      color: var(--accent);
+
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">Faisal Sheikh<span>.design</span></div>
+<nav>
+<a href="#work">Midterm Tasks</a>
+<a href="#contact">GitHub</a>
+</nav>
+</header>
+<section class="hero">
+<h1>Faisal Sheikh</h1>
+<p>the bigger the meat, the harder to beat</p>
+</section>
+<section id="work">
+<!-- Category Filters -->
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All Tasks</button>
+<button class="filter-btn" data-filter="task1">Task 1</button>
+<button class="filter-btn" data-filter="task2">Task 2</button>
+<button class="filter-btn" data-filter="task3">Task 3</button>
+<button class="filter-btn" data-filter="task4">Task 4</button>
+<button class="filter-btn" data-filter="task5">Task 5</button>
+</div>
+<!-- Design Grid -->
+<div class="gallery">
+<!-- Midterm Task 1 -->
+<article class="card" data-category="task1">
+<div class="card-img-wrapper">
+<img src="images/midterm-task-1.png" onerror="this.src='https://placehold.co/900x560/1f242d/f3f4f6?text=Midterm+Task+1'" alt="Midterm Task 1" />
+</div>
+<div class="card-content">
+<span class="card-tag">Midterm</span>
+<h3 class="card-title">Midterm Task 1</h3>
+<p class="card-desc">Click to inspect the full-resolution design output for Midterm Task 1.</p>
+</div>
+</article>
+<!-- Midterm Task 2 -->
+<article class="card" data-category="task2">
+<div class="card-img-wrapper">
+<img src="images/midterm-task-2.png" onerror="this.src='https://placehold.co/900x560/1f242d/f3f4f6?text=Midterm+Task+2'" alt="Midterm Task 2" />
+</div>
+<div class="card-content">
+<span class="card-tag">Midterm</span>
+<h3 class="card-title">Midterm Task 2</h3>
+<p class="card-desc">Click to inspect the full-resolution design output for Midterm Task 2.</p>
+</div>
+</article>
+<!-- Midterm Task 3 -->
+<article class="card" data-category="task3">
+<div class="card-img-wrapper">
+<img src="images/midterm-task-3.png" onerror="this.src='https://placehold.co/900x560/1f242d/f3f4f6?text=Midterm+Task+3'" alt="Midterm Task 3" />
+</div>
+<div class="card-content">
+<span class="card-tag">Midterm</span>
+<h3 class="card-title">Midterm Task 3</h3>
+<p class="card-desc">Click to inspect the full-resolution design output for Midterm Task 3.</p>
+</div>
+</article>
+<!-- Midterm Task 4 -->
+<article class="card" data-category="task4">
+<div class="card-img-wrapper">
+<img src="images/midterm-task-4.png" onerror="this.src='https://placehold.co/900x560/1f242d/f3f4f6?text=Midterm+Task+4'" alt="Midterm Task 4" />
+</div>
+<div class="card-content">
+<span class="card-tag">Midterm</span>
+<h3 class="card-title">Midterm Task 4</h3>
+<p class="card-desc">Click to inspect the full-resolution design output for Midterm Task 4.</p>
+</div>
+</article>
+<!-- Midterm Task 5 -->
+<article class="card" data-category="task5">
+<div class="card-img-wrapper">
+<img src="images/midterm-task-5.png" onerror="this.src='https://placehold.co/900x560/1f242d/f3f4f6?text=Midterm+Task+5'" alt="Midterm Task 5" />
+</div>
+<div class="card-content">
+<span class="card-tag">Midterm</span>
+<h3 class="card-title">Midterm Task 5</h3>
+<p class="card-desc">Click to inspect the full-resolution design output for Midterm Task 5.</p>
+</div>
+</article>
+</div>
+</section>
+<footer id="contact">
+<div>© 2026 Faisal Sheikh. Hosted on GitHub Pages.</div>
+<div>
+<a href="https://github.com/fsheikh25092" target="_blank">GitHub Profile</a>
+<a href="https://github.com/fsheikh25092/sheikhf.github.io" target="_blank">Repository</a>
+</div>
+</footer>
+</div>
+<!-- Lightbox Modal -->
+<div class="modal" id="lightbox">
+<div class="modal-content">
+<button class="modal-close" id="closeModal">&times;</button>
+<img class="modal-img" id="modalImg" src="" alt="" />
+<div class="modal-info">
+<span class="card-tag" id="modalTag"></span>
+<h3 class="card-title" id="modalTitle"></h3>
+<p class="card-desc" id="modalDesc"></p>
+</div>
+</div>
+</div>
+<script>
+
+    // Category Filter Logic
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    const cards = document.querySelectorAll(".card");
+
+    filterBtns.forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        filterBtns.forEach(b => b.classList.remove("active"));
+
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+
+          if (filter === "all" || card.dataset.category === filter) {
+
+            card.classList.remove("hide");
+
+          } else {
+
+            card.classList.add("hide");
+
+          }
+
+        });
+
+      });
+
+    });
+
+    // Lightbox Modal Logic
+
+    const modal = document.getElementById("lightbox");
+
+    const modalImg = document.getElementById("modalImg");
+
+    const modalTag = document.getElementById("modalTag");
+
+    const modalTitle = document.getElementById("modalTitle");
+
+    const modalDesc = document.getElementById("modalDesc");
+
+    const closeModal = document.getElementById("closeModal");
+
+    cards.forEach(card => {
+
+      card.addEventListener("click", () => {
+
+        modalImg.src = card.querySelector("img").src;
+
+        modalTag.textContent = card.querySelector(".card-tag").textContent;
+
+        modalTitle.textContent = card.querySelector(".card-title").textContent;
+
+        modalDesc.textContent = card.querySelector(".card-desc").textContent;
+
+        modal.classList.add("open");
+
+      });
+
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+
+    modal.addEventListener("click", (e) => {
+
+      if (e.target === modal) modal.classList.remove("open");
+
+    });
+</script>
+</body>
+</html>
+ 
